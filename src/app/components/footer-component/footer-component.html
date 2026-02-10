@@ -1,0 +1,134 @@
+<div class="footer bg-black text-white">
+    <div class="row">
+        <div class=" col-12 col-md-6 pe-5" id="contactez">
+            <h2 class="trait">Contactez-nous</h2>
+            <p>Que vous soyez vendeur, acheteur, propriétaire ou à la recherche d'un bien à louer vous trouverez ici toutes les informations dont vous aurez besoin. Nous vous invitons à découvrir et à parcourir notre catalogue de biens disponibles à la vente et à la location.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe hic corporis accusantium quos eos facere molestias aliquam doloremque exercitationem officiis ad esse libero amet perferendis maiores, soluta quibusdam? Ipsam, possimus.</p>
+            <p class="mt-4">RUDIGOZ & ASSOCIÉS? CONSEIL IMMOBILIER.</p>
+        </div>
+        <div class="col-12 col-md-6 px-5">
+            <h2 class="trait">Prendre contact</h2>
+            <form  id="formulaire" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+                <div class="row mt-5">
+                    <div class="col-12 col-md-6">
+                         <input
+                        type="text"
+                        id="prenom"
+                        class="form-control rounded-4 py-3"
+                        formControlName="prenom"
+                        [class.is-invalid]="formulaire.get('prenom')?.invalid && formulaire.get('prenom')?.touched"
+                        placeholder="Votre prénom"
+                        required
+                    />
+                    @if (formulaire.get('prenom')?.hasError('required') && formulaire.get('prenom')?.touched) {
+                        <div class="text-danger small mt-1">Le prénom est requis</div>
+                    }
+                    @if (formulaire.get('prenom')?.hasError('minlength') && formulaire.get('prenom')?.touched) {
+                        <div class="text-danger small mt-1">Le prénom doit contenir au moins 3 caractères</div>
+                    }
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <input
+                        type="text"
+                        id="nom" 
+                        class="form-control rounded-4 py-3"
+                        formControlName="nom"
+                        [class.is-invalid]="formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched"
+                        placeholder="Votre nom"
+                        required
+                        />
+                        @if (formulaire.get('nom')?.hasError('required') && formulaire.get('nom')?.touched) {
+                            <div class="text-danger small mt-1">Le nom est requis</div>
+                        }
+                        @if (formulaire.get('nom')?.hasError('minlength') && formulaire.get('nom')?.touched) {
+                            <div class="text-danger small mt-1">Le nom doit contenir au moins 3 caractères</div>
+                        }
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12 col-md-6">
+                            <input
+                        type="text"
+                        id="telephone" 
+                        class="form-control rounded-4 py-3"
+                        formControlName="telephone"
+                        [class.is-invalid]="formulaire.get('telephone')?.invalid && formulaire.get('telephone')?.touched"
+                        placeholder="Votre téléphone"
+                        required
+                        />
+                        @if(formulaire.get('telephone')?.hasError('required') && formulaire.get('telephone')?.touched) {
+                        <div class="text-danger small mt-1">Un numéro de téléphone est requis</div>
+                        }
+                        @if(formulaire.get('telephone')?.hasError('minlength') && formulaire.get('telephone')?.touched) {
+                            <div class="text-danger small mt-1">Le numéro de téléphone est invalide</div>
+                        }
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-4">
+                         <input
+                        type="email"
+                        id="email"
+                        class="form-control rounded-4 py-3"
+                        formControlName="email"
+                        [class.is-invalid]="formulaire.get('email')?.invalid && formulaire.get('email')?.touched"
+                        placeholder="Votre email"
+                        required
+                        />
+                        @if(formulaire.get('email')?.hasError('required') && formulaire.get('email')?.touched) {
+                            <div class="text-danger small mt-1">L'email est requis</div>
+                        }
+                        @if(formulaire.get('email')?.hasError('email') && formulaire.get('email')?.touched) {
+                            <div class="text-danger small mt-1">L'email est invalide</div>
+                        }
+                    </div>
+                </div>
+
+                <textarea
+                    class="form-control rounded-4 py-3"
+                    id="message"
+                    formControlName="message"
+                    [class.is-invalid]="formulaire.get('message')?.invalid && formulaire.get('message')?.touched"
+                    rows="5"
+                    placeholder="Votre message"
+                    required
+                    >
+                </textarea>
+                @if(formulaire.get('message')?.hasError('required') && formulaire.get('message')?.touched) {
+                    <div class="text-danger small mt-1">Le message est requis</div>
+                }
+                @if(formulaire.get('message')?.hasError('minlength') && formulaire.get('message')?.touched) {
+                    <div class="text-danger small mt-1">Le message doit faire au moins 10 caractères</div>
+                }
+                <div class="bouton mt-4">
+                    <button type="submit" id="submitform" class="btn btn-lg w-50 my-3 text-white" [hidden]="formulaire.invalid">
+                        ENVOYER
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="liens text-center mt-5">
+        <a href="#qui">QUI SOMMES NOUS?</a>
+        <a class="mx-3" href="#">NOTRE MÉTIER</a>
+        <a class="mx-3" href="#offres">NOS OFFRES</a>
+        <a class="mx-3" href="#">ACTUALITÉS</a>
+        <a class="mx-3" href="#">NOS RÉFÉRENCES</a>
+        <a  href="#contacter">NOUS CONTACTER</a>
+    </div>
+    <div class="d-flex justify-content-between mt-5">
+        <div class="logo">
+            <img width="70px" src="images/8217.jpg" alt="logo">
+        </div>
+        <div class="reseaux d-flex align-items-center">
+            <a  class="mx-3 mb-2"  href="https://www.facebook.com/"><img src="images/logo-facebook-icon.png" alt="facebook"></a>
+            <a class="mx-3 mb-2" href="https://www.linkedin.com/"><img src="images/linkedin icon.png" alt="linkedin"></a>
+            <a class="mx-3" href="https://www.twitter.com/"><img src="images/X-Logo.png" alt="twitter"></a>
+            <a class="ms-3" href="https://www.pinterest.com/"><img src="images/logo-pinterest.png" alt="twitter"></a>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between mt-5">
+            <p>© 2026 | Tous droits réservés</p>
+            <p>04 72 69 03 03 47 rue TROCHET-LYON 69006 CONTACT@RUDIGOZ.COM</p>
+    </div>
+</div>

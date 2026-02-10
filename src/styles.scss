@@ -1,1 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
+@use "swiper/css";
+@use "swiper/css/navigation";
+@use "swiper/css/pagination";
+
+body {
+    font-family: 'Lato', sans-serif;
+  
+}
+
+
+p {
+    font-size: 16px;
+}
+
+.trait {
+    &::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 4px;
+        background-color: #f7931e;
+        margin-top: 12px;
+    }
+}
+
+
+h2{
+    font-size: 60px;
+}

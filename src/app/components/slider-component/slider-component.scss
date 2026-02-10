@@ -1,0 +1,56 @@
+.titre {
+    color: #f7931e;
+}
+
+
+swiper-container {
+
+--swiper-navigation-color:  #f7931e;
+--swiper-navigation-size: 70px;
+--swiper--bullet-horizontal-gap: 70px;
+
+}
+
+
+.card {
+
+    height: 500px;
+}
+
+
+
+
+.image{
+    position: absolute;
+    bottom: 0%;
+    left: 5%;
+}
+
+#offres {
+    max-width: 1600px;
+    position: relative;
+    height: 800px;
+}
+
+.m2{
+    font-size: 26px;
+    font-weight: bold;
+    color: #f7931e;
+}
+
+.localisation{
+    font-size: 26px;
+    font-weight:lighter;
+}
+
+h4 {
+    font-size: 28px;
+    font-weight: bold
+}
+
+
+a {
+    font-size: 15px;
+   font-weight: bold;
+}
+
